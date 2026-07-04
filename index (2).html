@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDlop - India's Next-Generation Social Platform</title>
+    <meta name="description" content="India's next-generation social platform where communities, creators, gaming, news and conversations come together in one premium experience.">
+    <meta name="keywords" content="INDlop, social platform, community, creators, gaming, news, conversations, India, premium">
+    <meta name="author" content="INDlop">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.indlop.com/"> <!-- Replace with actual domain -->
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.indlop.com/"> <!-- Replace with actual domain -->
+    <meta property="og:title" content="INDlop - India's Next-Generation Social Platform">
+    <meta property="og:description" content="India's next-generation social platform where communities, creators, gaming, news and conversations come together in one premium experience.">
+    <meta property="og:image" content="https://www.indlop.com/og-image.jpg"> <!-- Placeholder, replace with actual image -->
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.indlop.com/"> <!-- Replace with actual domain -->
+    <meta property="twitter:title" content="INDlop - India's Next-Generation Social Platform">
+    <meta property="twitter:description" content="India's next-generation social platform where communities, creators, gaming, news and conversations come together in one premium experience.">
+    <meta property="twitter:image" content="https://www.indlop.com/twitter-image.jpg"> <!-- Placeholder, replace with actual image -->
+
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>"> <!-- Favicon placeholder -->
+
+    <style>
+        :root {
+            --color-black: #000000;
+            --color-dark-gray: #1a1a1a;
+            --color-white: #ffffff;
+            --color-soft-orange-glow: #ff8a3d;
+            --color-glass-border: rgba(255, 255, 255, 0.1);
+            --color-glass-bg: rgba(255, 255, 255, 0.05);
+            --color-glass-bg-hover: rgba(255, 255, 255, 0.1);
+            --gradient-orange-soft: linear-gradient(45deg, rgba(255, 138, 61, 0.8), rgba(255, 138, 61, 0.2));
+            --gradient-orange-strong: linear-gradient(45deg, rgba(255, 138, 61, 1), rgba(255, 138, 61, 0.4));
+            --blur-amount: 10px;
+            --transition-speed: 0.3s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Animated Background Blobs */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -2;
+            filter: blur(150px);
+            opacity: 0.6;
+        }
+
+        .blob {
+            position: absolute;
+            background: var(--gradient-orange-soft);
+            border-radius: 50%;
+            animation: blob-animation 20s infinite alternate;
+        }
+
+        .blob:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .blob:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 60%;
+            left: 70%;
+            animation-delay: 5s;
+        }
+
+        .blob:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 30%;
+            left: 40%;
+            animation-delay: 10s;
+        }
+
+        @keyframes blob-animation {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(20vw, 10vh) scale(1.1);
+            }
+            50% {
+                transform: translate(5vw, 30vh) scale(0.9);
+            }
+            75% {
+                transform: translate(25vw, 15vh) scale(1.2);
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        /* Light Streaks */
+        .light-streaks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .streak {
+            position: absolute;
+            background: linear-gradient(90deg, rgba(255, 138, 61, 0), rgba(255, 138, 61, 0.3), rgba(255, 138, 61, 0));
+            height: 2px;
+            width: 200px;
+            animation: streak-move 15s infinite linear;
+            opacity: 0;
+        }
+
+        .streak:nth-child(1) { top: 20%; left: -50%; animation-delay: 0s; }
+        .streak:nth-child(2) { top: 40%; left: -70%; animation-delay: 3s; }
+        .streak:nth-child(3) { top: 60%; left: -30%; animation-delay: 6s; }
+        .streak:nth-child(4) { top: 80%; left: -90%; animation-delay: 9s; }
+
+        @keyframes streak-move {
+            0% {
+                transform: translateX(0) rotate(15deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(150vw) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism base style */
+        .glassmorphism {
+            background: var(--color-glass-bg);
+            border: 1px solid var(--color-glass-border);
+            backdrop-filter: blur(var(--blur-amount));
+            -webkit-backdrop-filter: blur(var(--blur-amount));
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition-speed), background var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .glassmorphism::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+            pointer-events: none;
+        }
+
+        .glassmorphism:hover::before {
+            opacity: 1;
+        }
+
+        .glassmorphism:hover {
+            background: var(--color-glass-bg-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--color-white);
+            text-decoration: none;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding: 5px 0;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--color-soft-orange-glow);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .coming-soon-badge {
+            background: var(--gradient-orange-strong);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--color-white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 138, 61, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--color-white), var(--color-soft-orange-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -2px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: fadeIn 1.2s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin-bottom: 40px;
+            animation: fadeIn 1.4s ease-out;
+            animation-delay: 0.4s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .email-signup {
+            display: flex;
+            gap: 15px;
+            animation: fadeIn 1.6s ease-out;
+            animation-delay: 0.6s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .email-signup input[type="email"] {
+            padding: 15px 20px;
+            border: 1px solid var(--color-glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            font-size: 1.1em;
+            color: var(--color-white);
+            outline: none;
+            width: 300px;
+            max-width: 80vw;
+            transition: border-color var(--transition-speed), background var(--transition-speed);
+        }
+
+        .email-signup input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .email-signup input[type="email"]:focus {
+            border-color: var(--color-soft-orange-glow);
+            background: rgba(255, 138, 61, 0.1);
+        }
+
+        .btn-notify {
+            background: var(--gradient-orange-strong);
+            color: var(--color-white);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-notify::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: width 0.4s ease, height 0.4s ease, top 0.4s ease, left 0.4s ease;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .btn-notify:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        .btn-notify:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 61, 0.6);
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section h2 {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, var(--color-white), var(--color-soft-orange-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8em;
+            margin-top: 15px;
+            color: var(--color-white);
+        }
+
+        .feature-card .icon {
+            font-size: 3em; /* Adjust size of SVG icons */
+            color: var(--color-soft-orange-glow);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card .icon svg {
+            width: 1em;
+            height: 1em;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .social-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--color-glass-bg);
+            border: 1px solid var(--color-glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8em;
+            color: var(--color-white);
+            text-decoration: none;
+            transition: background var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            backdrop-filter: blur(var(--blur-amount));
+            -webkit-backdrop-filter: blur(var(--blur-amount));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-button svg {
+            width: 1em;
+            height: 1em;
+        }
+
+        .social-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+            pointer-events: none;
+        }
+
+        .social-button:hover::before {
+            opacity: 1;
+        }
+
+        .social-button:hover {
+            background: var(--gradient-orange-strong);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 138, 61, 0.6);
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            margin-top: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: var(--color-soft-orange-glow);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        footer a:hover {
+            color: var(--color-white);
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Overlay */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 138, 61, 0.2);
+            border-top-color: var(--color-soft-orange-glow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5em;
+            }
+
+            .hero h2 {
+                font-size: 1.8em;
+            }
+
+            .hero p {
+                font-size: 1em;
+                padding: 0 10px;
+            }
+
+            .email-signup {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .email-signup input[type="email"] {
+                width: 90vw;
+            }
+
+            .btn-notify {
+                width: 90vw;
+            }
+
+            .section h2 {
+                font-size: 2.2em;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+
+            .coming-soon-badge {
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+
+            .hero h1 {
+                font-size: 2.8em;
+            }
+
+            .hero h2 {
+                font-size: 1.5em;
+            }
+
+            .hero p {
+                font-size: 0.9em;
+            }
+
+            .section h2 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Floating Glowing Lights (simplified for CSS only) */
+        .floating-lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .light-dot {
+            position: absolute;
+            background: radial-gradient(circle, var(--color-soft-orange-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-light 15s infinite ease-in-out alternate;
+        }
+
+        .light-dot:nth-child(1) { width: 30px; height: 30px; top: 10%; left: 20%; animation-delay: 0s; }
+        .light-dot:nth-child(2) { width: 40px; height: 40px; top: 70%; left: 80%; animation-delay: 3s; }
+        .light-dot:nth-child(3) { width: 25px; height: 25px; top: 40%; left: 50%; animation-delay: 6s; }
+        .light-dot:nth-child(4) { width: 35px; height: 35px; top: 20%; left: 60%; animation-delay: 9s; }
+        .light-dot:nth-child(5) { width: 20px; height: 20px; top: 80%; left: 10%; animation-delay: 12s; }
+
+        @keyframes float-light {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 30px) scale(1.2); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Keyframe for fade in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <div class="background-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="light-streaks">
+        <div class="streak"></div>
+        <div class="streak"></div>
+        <div class="streak"></div>
+        <div class="streak"></div>
+    </div>
+
+    <div class="floating-lights">
+        <div class="light-dot"></div>
+        <div class="light-dot"></div>
+        <div class="light-dot"></div>
+        <div class="light-dot"></div>
+        <div class="light-dot"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">INDlop</a>
+            <span class="coming-soon-badge">Coming Soon</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="fade-in">INDlop</h1>
+                <h2 class="fade-in">Coming Soon</h2>
+                <p class="fade-in">
+                    India's next-generation social platform where communities, creators, gaming, news and conversations come together in one premium experience.
+                </p>
+                <div class="email-signup fade-in">
+                    <input type="email" placeholder="Enter your email" aria-label="Enter your email for notifications">
+                    <button class="btn-notify">Notify Me</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="scroll-reveal">Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card glassmorphism scroll-reveal">
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M6 12H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M18 12h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"></path><path d="M12 18V6"></path><path d="M15 9h-6"></path><path d="M12 22a4 4 0 0 0 4-4v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4z"></path></svg>
+                        </span>
+                        <h3>Gaming Community</h3>
+                    </div>
+                    <div class="feature-card glassmorphism scroll-reveal">
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9h4"></path><path d="M10 4h10"></path><path d="M10 8h10"></path><path d="M10 12h10"></path></svg>
+                        </span>
+                        <h3>Latest News</h3>
+                    </div>
+                    <div class="feature-card glassmorphism scroll-reveal">
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12 17.8l-6.1 3.7 1.6-7.1-5.5-4.8 7.2-.6 2.8-6.6 2.8 6.6 7.2.6-5.5 4.8 1.6 7.1z"></path></svg>
+                        </span>
+                        <h3>Creators</h3>
+                    </div>
+                    <div class="feature-card glassmorphism scroll-reveal">
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </span>
+                        <h3>Private Chats</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="social" class="section">
+            <div class="container">
+                <h2 class="scroll-reveal">Connect With Us</h2>
+                <div class="social-buttons scroll-reveal">
+                    <a href="#" class="social-button" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#" class="social-button" aria-label="X (formerly Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2 1.1-1.1 1.6-2.6 1.6-4 .1-.9-.1-1.7-.6-2.4 0 0-2.4-1.5-5.5-1.6-1.4-.1-2.8.4-3.8 1.2l-.7 1.2c-.6.9-1.2 1.9-1.7 3.1-.9 2.1-1.3 4.4-1.3 6.7 0 1.6.3 3.2.9 4.7 1.2 3.1 3.2 5.6 5.8 7.4 2.6 1.8 5.6 2.9 8.8 3.1 3.2.2 6.4-.4 9.3-1.8 2.9-1.4 5.4-3.6 7.2-6.3 1.8-2.7 2.8-5.8 2.9-9.1.1-3.3-.6-6.5-2-9.5z"></path></svg>
+                    </a>
+                    <a href="#" class="social-button" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M2.5 17.5V6.5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"></path><path d="m10 10 5 2-5 2z"></path></svg>
+                    </a>
+                    <a href="#" class="social-button" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.44-.78-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 INDlop. Built with ❤️ in India</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Premium Loading Effect
+            const loadingOverlay = document.getElementById('loading-overlay');
+            window.addEventListener('load', () => {
+                loadingOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 800); // Match transition speed
+            });
+
+            // Mouse Parallax Effect & Glass Hover Effect
+            const glassmorphismElements = document.querySelectorAll('.glassmorphism');
+            const hero = document.querySelector('.hero');
+
+            document.addEventListener('mousemove', (e) => {
+                // Parallax for Hero background (subtle)
+                const parallaxX = (e.clientX / window.innerWidth - 0.5) * 30; // Adjust multiplier for intensity
+                const parallaxY = (e.clientY / window.innerHeight - 0.5) * 30; // Adjust multiplier for intensity
+                if (hero) {
+                    hero.style.backgroundPosition = `${50 + parallaxX * 0.1}% ${50 + parallaxY * 0.1}%`;
+                }
+
+                // Glass hover effect for cards
+                glassmorphismElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    el.style.setProperty('--mouse-x', `${x}px`);
+                    el.style.setProperty('--mouse-y', `${y}px`);
+                });
+
+                // Glass hover effect for social buttons
+                document.querySelectorAll('.social-button').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    el.style.setProperty('--mouse-x', `${x}px`);
+                    el.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // Scroll Reveal
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            scrollRevealElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth Fade In for Hero elements
+            const heroFadeInElements = document.querySelectorAll('.hero .fade-in');
+            heroFadeInElements.forEach((el, index) => {
+                el.style.animationDelay = `${0.5 + index * 0.2}s`;
+                el.style.opacity = '0'; // Ensure initial opacity is 0 for animation
+                el.style.animationFillMode = 'forwards';
+            });
+
+            // Email signup submission (placeholder)
+            const notifyButton = document.querySelector('.btn-notify');
+            const emailInput = document.querySelector('input[type="email"]');
+
+            notifyButton.addEventListener('click', () => {
+                const email = emailInput.value;
+                if (email && email.includes('@') && email.includes('.')) {
+                    alert(`Thank you for your interest, ${email}! We'll notify you soon.`);
+                    emailInput.value = ''; // Clear input
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+
+            // Keyboard accessibility for buttons and links
+            document.querySelectorAll('button, a[href="#"], input[type="email"]').forEach(el => {
+                el.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        el.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
